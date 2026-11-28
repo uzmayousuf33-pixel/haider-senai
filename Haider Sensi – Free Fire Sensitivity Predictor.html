@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haider Sensi – Free Fire Sensitivity Predictor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{--bg:#0a0a0a;--panel:#161616;--line:#2c2c2c;--red:#ff3b30;--org:#ff8a00;--txt:#f3f3f3;--mut:#a0a0a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--panel:#161616;--line:#2c2c2c;--txt:#f3f3f3;--mut:#a0a0a0}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--panel:#161616;--line:#2c2c2c;--txt:#f3f3f3;--mut:#a0a0a0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.brand{font-family:"Chakra Petch","Arial Narrow",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:10px 18px}
+.brand{font-size:20px;font-weight:700;white-space:nowrap;color:var(--txt);text-decoration:none}.brand b{color:var(--red)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap;font-size:14px}
+nav a:hover,nav a.on{color:var(--txt);background:var(--panel)}nav a.on{box-shadow:inset 0 -2px var(--red)}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+section{display:none}section.on{display:block}
+h1{font-size:clamp(34px,7vw,60px);font-weight:700}h2{font-size:28px}h3{font-size:18px}
+.mut{color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0f0f0f;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+input[type=range]{padding:0;accent-color:var(--red)}
+button,.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:600 15px inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:transparent;border:1px solid var(--line);color:var(--txt)}button:hover{filter:brightness(1.12)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.srow{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;margin:2px 0}
+.srow output{font:700 20px "Chakra Petch",sans-serif;color:var(--org);text-align:right}
+.hint{font-size:13px;color:var(--mut);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}
+.scroll{overflow-x:auto}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:90px 1fr 36px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--org));width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar span{background:#222;border-radius:4px;overflow:hidden}
+.note{border-left:3px solid var(--org);padding:8px 12px;background:#1b1409;border-radius:0 8px 8px 0;font-size:14px;color:#e6cfa8}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:13px;margin:2px;cursor:pointer;background:#0f0f0f;color:var(--txt)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--org);color:#111;padding:8px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+@media (max-width:560px){.srow{grid-template-columns:90px 1fr 46px}header{gap:10px;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{header,footer,.noprint,section:not(#predictor){display:none!important}#predictor .card:not(#result){display:none}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}.srow output{color:#000}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#home">Haider <b>Sensi</b></a>
+<nav id="nav"><a href="#home">Home</a><a href="#predictor">Predictor</a><a href="#devices">All devices</a><a href="#dpi">DPI guide</a><a href="#pro">Pro settings</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#admin">Admin</a></nav></header>
+<main>
+
+<section id="home">
+<div class="card" style="background:linear-gradient(135deg,#2a0d0a,#161616 60%);padding:28px 22px">
+<h1>Find your device.<br>Discover your sensitivity.</h1>
+<p class="mut" style="max-width:52ch">Pick your phone, set your play style, and get starting Free Fire sensitivity values with a plain-language reason for each one.</p>
+<div class="row"><div style="flex:1;min-width:220px"><input id="hq" list="dl" placeholder="Search your phone, e.g. Redmi Note 12" aria-label="Search your phone"></div><button id="hgo">Predict my settings</button></div>
+<div class="bars" id="hbars" style="margin-top:22px;max-width:460px"></div>
+<p class="hint" style="margin-top:10px">Preview of a Balanced profile on a 90Hz phone. Example values only.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Built around your phone</h3><p class="mut">Brand, model, RAM, refresh rate, screen size, play style and finger layout all shape the result.</p></div>
+<div class="card"><h3>Every value explained</h3><p class="mut">See why a number was raised or lowered, then fine-tune each slider yourself.</p></div>
+<div class="card"><h3>Save, compare, share</h3><p class="mut">Copy settings, save a PDF, keep favourites and compare two phones side by side.</p></div>
+</div>
+</section>
+
+<section id="predictor">
+<h2>Sensitivity predictor</h2>
+<div class="grid">
+<div class="card noprint">
+<label for="q">Search phone model</label><input id="q" list="dl" placeholder="Start typing a model">
+<label for="brand">Or filter by brand</label><select id="brand"></select>
+<div class="grid" style="gap:0 12px;grid-template-columns:1fr 1fr">
+<div><label for="ram">RAM</label><select id="ram"></select></div>
+<div><label for="hz">Refresh rate</label><select id="hz"></select></div>
+<div><label for="scr">Screen size (in)</label><input id="scr" type="number" step="0.1" min="4" max="8"></div>
+<div><label for="style">Play style</label><select id="style"><option>Rush</option><option selected>Balanced</option><option>Sniper</option></select></div>
+</div>
+<label for="fing">Control style</label><select id="fing"><option value="2">2-finger</option><option value="3" selected>3-finger</option><option value="4">4-finger</option></select>
+<div class="row" style="margin-top:16px"><button id="gen">Generate</button><button class="alt" id="regen">Generate new</button></div>
+<p class="hint" style="margin-top:10px">Specs fill in automatically from the device list. You can edit them if yours differ.</p>
+</div>
+<div class="card" id="result">
+<h3 id="rtitle">Your settings</h3>
+<div id="sliders"></div>
+<p class="note" id="why">Choose a device and press Generate.</p>
+<p class="hint">Recommendations are starting points, not tested or guaranteed values, and they don’t promise headshots or better performance.</p>
+<div class="row noprint"><button id="copy">Copy settings</button><button class="alt" id="pdf">Save as PDF</button><button class="alt" id="fav">Save favourite</button></div>
+</div>
+</div>
+<div class="grid noprint"><div class="card"><h3>Favourites</h3><div id="favs" class="mut">None saved yet.</div></div><div class="card"><h3>Recently generated</h3><div id="recs" class="mut">Nothing yet.</div></div></div>
+<div class="card noprint"><h3>Compare two phones</h3><p class="hint">Uses the play style and control style chosen above.</p>
+<div class="grid" style="gap:12px"><input id="c1" list="dl" placeholder="First phone" aria-label="First phone"><input id="c2" list="dl" placeholder="Second phone" aria-label="Second phone"></div>
+<div class="row" style="margin:10px 0"><button id="cmp">Compare</button></div><div class="scroll" id="cout"></div></div>
+</section>
+
+<section id="devices">
+<h2>All devices</h2>
+<div class="grid" style="gap:12px;margin-bottom:12px"><input id="ds" placeholder="Search models" aria-label="Search models"><select id="db" aria-label="Brand"></select></div>
+<div class="card scroll"><table><thead><tr><th>Brand</th><th>Model</th><th>RAM</th><th>Refresh</th><th>Screen</th><th></th></tr></thead><tbody id="dt"></tbody></table></div>
+<p class="hint">Specs are approximate and editable in the predictor.</p>
+</section>
+
+<section id="dpi">
+<h2>DPI guide</h2>
+<div class="card"><h3>What DPI means</h3><p class="mut">DPI (dots per inch) describes how many pixels fit in an inch of your screen. A higher DPI packs more pixels in the same space, so on-screen elements look smaller and sharper. Touch distance for the same swipe can feel different between phones.</p></div>
+<div class="card"><h3>Why it matters for sensitivity</h3><p class="mut">Two phones with the same sensitivity numbers can feel different because of screen size, density and refresh rate. That’s why this tool adjusts values by device instead of giving one number for everyone.</p></div>
+<div class="card"><h3>Finding your phone’s DPI</h3><p class="mut">On many Android phones, Developer options shows “Smallest width”, which relates to display density. You don’t need to change it to use Haider Sensi. Changing display density can break layouts, so leave it at the default unless you know how to reset it.</p></div>
+<div class="card"><h3>A simple testing routine</h3><p class="mut">Load a training match, set one value at a time, practise for a few minutes, then adjust by 5 to 10 points. If you overshoot targets, lower the value. If you run out of screen before you finish the turn, raise it.</p></div>
+</section>
+
+<section id="pro">
+<h2>Pro settings</h2>
+<p class="hint">Example profiles for reference only. They aren’t from real players and aren’t verified.</p>
+<div class="grid" id="pgrid"></div>
+</section>
+
+<section id="about">
+<h2>About Haider Sensi</h2>
+<div class="card"><p class="mut">Haider Sensi helps Free Fire players start from sensible sensitivity settings for their own phone. It combines a rule-based recommender with a device list you can grow yourself, so the tool gets better as you add tested settings.</p><p class="mut">Free Fire is a trademark of its owner. This site is a fan tool, isn’t affiliated with the game’s publisher, and doesn’t modify the game in any way.</p></div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<form class="card" id="cf"><label for="cn">Name</label><input id="cn" required><label for="cm">Message</label><textarea id="cm" rows="5" required></textarea>
+<div class="row" style="margin-top:14px"><button type="submit">Copy message</button></div>
+<p class="hint" style="margin-top:10px">This free-hosted page has no inbox yet. Copy your message and send it through the owner’s social link.</p></form>
+</section>
+
+<section id="admin">
+<h2>Admin: add a mobile model</h2>
+<div class="card"><p class="hint">Models you add are stored in this browser only, and this page has no password. Add a real login and database before using it with other people.</p>
+<div class="grid" style="gap:0 12px"><div><label for="ab">Brand</label><input id="ab"></div><div><label for="am">Model</label><input id="am"></div><div><label for="ar">RAM (GB)</label><input id="ar" type="number" value="6"></div><div><label for="ah">Refresh (Hz)</label><input id="ah" type="number" value="90"></div><div><label for="as">Screen (in)</label><input id="as" type="number" step="0.1" value="6.5"></div></div>
+<div class="row" style="margin-top:14px"><button id="aadd">Add model</button></div></div>
+<div class="card"><h3>Your added models</h3><div id="alist" class="mut">None yet.</div></div>
+</section>
+</main>
+<footer>Haider Sensi · Find your device. Discover your sensitivity.</footer>
+<datalist id="dl"></datalist><div id="toast" role="status"></div>
+
+<script>
+var D="Samsung:Galaxy A15|4|90|6.5;Galaxy A54|8|120|6.4;Galaxy S23|8|120|6.1;Galaxy M14|4|60|6.6;Galaxy S24 Ultra|12|120|6.8/OPPO:A57|4|90|6.7;Reno8|8|90|6.4;F21 Pro|8|90|6.4;A17|4|60|6.5/Vivo:Y21|4|60|6.5;V25|8|90|6.4;Y36|8|90|6.6;V27|8|120|6.8/Realme:C55|6|90|6.7;11 Pro|8|120|6.7;Narzo 50|4|90|6.6;C21Y|3|60|6.5/Infinix:Hot 30|8|90|6.8;Note 30|8|120|6.7;Smart 7|4|60|6.6;Zero 30|12|144|6.8/Tecno:Spark 10|8|90|6.6;Camon 20|8|90|6.7;Pova 5|8|120|6.9;Spark Go|3|60|6.6/Xiaomi:Redmi Note 12|6|120|6.7;Redmi 12C|4|60|6.7;POCO X5 Pro|8|120|6.7;POCO F5|12|120|6.7;Xiaomi 13T|12|144|6.7/iPhone:iPhone 11|4|60|6.1;iPhone 12|4|60|6.1;iPhone 13|4|60|6.1;iPhone 14 Pro|6|120|6.1;iPhone 15 Pro Max|8|120|6.7/OnePlus:Nord CE 3|8|120|6.7;OnePlus 9R|8|120|6.6;OnePlus 11|12|120|6.7/Motorola:Moto G54|8|120|6.5;Moto G13|4|90|6.5;Edge 40|8|144|6.6/Huawei:Nova 9|8|120|6.6;P40 Lite|6|60|6.4/Google Pixel:Pixel 6a|6|60|6.1;Pixel 7|8|90|6.3;Pixel 8 Pro|12|120|6.7";
+var K=[["g","General","Camera turn speed for general aiming and moving."],["r","Red Dot","Fine aim through the default sight."],["s2","2x Scope","Medium-range aim, slightly slower than red dot."],["s4","4x Scope","Longer range, so turns are slowed for control."],["sn","Sniper Scope","Kept low for steady long-range aim."],["fl","Free Look","Looking around without turning your character."]];
+var PRO=[["Rush 4-finger","Fast close-range turns",[195,185,172,158,100,140]],["Balanced 3-finger","All-round starting point",[185,175,165,150,95,130]],["Sniper 2-finger","Slow, steady long-range aim",[175,165,160,150,90,120]]];
+var devs=[];D.split("/").forEach(function(b){var p=b.split(":");p[1].split(";").forEach(function(x){var a=x.split("|");devs.push({b:p[0],m:a[0],r:+a[1],h:+a[2],s:+a[3]})})});
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(i){return document.getElementById(i)}
+var custom=ld("hs_custom",[]),favs=ld("hs_favs",[]),recs=ld("hs_recs",[]);
+function all(){return devs.concat(custom)}
+function nm(d){return d.b+" "+d.m}
+function find(t){t=(t||"").trim().toLowerCase();return all().filter(function(d){return nm(d).toLowerCase()===t})[0]||all().filter(function(d){return nm(d).toLowerCase().indexOf(t)>-1})[0]}
+function toast(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},1800)}
+var S={style:"Balanced",fing:3,ram:6,hz:90,scr:6.5,seed:0,name:"Custom device",vals:[185,175,165,150,95,130]};
+function clamp(n){return Math.max(0,Math.min(200,n))}
+function predict(o){
+var B={Rush:[190,180,170,155,100,140],Balanced:[185,175,165,150,95,130],Sniper:[175,165,160,150,92,125]}[o.style];
+var hz={60:6,90:0,120:-5,144:-8}[o.hz]||0,ram=o.ram<=3?4:o.ram>=8?-2:0,sc=Math.round((o.scr-6.5)*8),fi={2:4,3:0,4:-3}[o.fing]||0,adj=hz+ram+sc+fi;
+function j(i){var x=Math.sin((o.seed+1)*(i+3)*12.9898)*43758.5453;return Math.round(((x-Math.floor(x))-.5)*8)}
+var vals=B.map(function(v,i){return clamp(Math.round(v+adj*(i==4?.5:1)+(o.seed?j(i):0)))});
+var w=[];
+w.push(o.hz+"Hz "+(hz<0?"gives smoother touch tracking, so values are trimmed.":hz>0?"has less touch smoothness, so values are raised a little.":"is the baseline, so no change."));
+w.push(o.ram+"GB RAM "+(ram>0?"is on the low side, so turns are nudged up to feel responsive.":ram<0?"is plenty, so values are eased slightly.":"needs no change."));
+w.push(o.scr+"-inch screen "+(sc>0?"adds swipe distance, so values go up.":sc<0?"is compact, so values go down.":"is the baseline."));
+w.push((o.fing==2?"2-finger play raises values since one thumb does more work.":o.fing==4?"4-finger play lowers values for finer control.":"3-finger play is the baseline.")+" "+o.style+" style sets the starting point.");
+return{vals:vals,why:w.join(" ")}}
+function drawSliders(){var h="";K.forEach(function(k,i){h+='<div class="srow"><span title="'+esc(k[2])+'">'+k[1]+'</span><input type="range" min="0" max="200" value="'+S.vals[i]+'" data-i="'+i+'" aria-label="'+k[1]+'"><output>'+S.vals[i]+'</output></div><p class="hint" style="margin:0 0 6px">'+k[2]+'</p>'});$("sliders").innerHTML=h;
+$("sliders").querySelectorAll("input").forEach(function(r){r.oninput=function(){S.vals[+r.dataset.i]=+r.value;r.nextSibling.textContent=r.value}})}
+function readForm(){S.style=$("style").value;S.fing=+$("fing").value;S.ram=+$("ram").value;S.hz=+$("hz").value;S.scr=+$("scr").value||6.5}
+function run(newOne){readForm();S.seed=newOne?S.seed+1:0;var p=predict(S);S.vals=p.vals;$("why").textContent=p.why;$("rtitle").textContent="Settings for "+S.name;drawSliders();
+recs=recs.filter(function(r){return r.n!==S.name+"|"+S.style+"|"+S.seed});recs.unshift({n:S.name+"|"+S.style+"|"+S.seed,t:S.name+" · "+S.style,v:S.vals.slice()});recs=recs.slice(0,8);sv("hs_recs",recs);drawLists()}
+function pick(d){if(!d)return;S.name=nm(d);$("q").value=nm(d);$("ram").value=d.r;$("hz").value=d.h;$("scr").value=d.s}
+function drawLists(){
+$("favs").innerHTML=favs.length?favs.map(function(f,i){return'<span class="chip" data-f="'+i+'">'+esc(f.t)+'</span>'}).join(""):"None saved yet.";
+$("recs").innerHTML=recs.length?recs.map(function(f,i){return'<span class="chip" data-r="'+i+'">'+esc(f.t)+'</span>'}).join(""):"Nothing yet.";
+document.querySelectorAll("[data-f]").forEach(function(e){e.onclick=function(){load(favs[+e.dataset.f])}});
+document.querySelectorAll("[data-r]").forEach(function(e){e.onclick=function(){load(recs[+e.dataset.r])}})}
+function load(f){S.vals=f.v.slice();S.name=f.t.split(" · ")[0];$("rtitle").textContent="Settings for "+S.name;$("why").textContent="Loaded from your saved list. Adjust the sliders as you like.";drawSliders()}
+function opts(id,list,sel,fn){$(id).innerHTML=list.map(function(x){return'<option value="'+x+'"'+(x==sel?" selected":"")+">"+(fn?fn(x):x)+"</option>"}).join("")}
+function brands(){var b=[];all().forEach(function(d){if(b.indexOf(d.b)<0)b.push(d.b)});return b}
+function fillLists(){$("dl").innerHTML=all().map(function(d){return'<option value="'+esc(nm(d))+'">'}).join("");
+var b=brands();$("brand").innerHTML='<option value="">All brands</option>'+b.map(function(x){return"<option>"+esc(x)+"</option>"}).join("");
+$("db").innerHTML=$("brand").innerHTML;drawDevices();drawAdmin()}
+function drawDevices(){var q=$("ds").value.toLowerCase(),b=$("db").value;
+$("dt").innerHTML=all().filter(function(d){return(!b||d.b===b)&&nm(d).toLowerCase().indexOf(q)>-1}).map(function(d){var i=all().indexOf(d);return"<tr><td>"+esc(d.b)+"</td><td>"+esc(d.m)+"</td><td>"+d.r+"GB</td><td>"+d.h+"Hz</td><td>"+d.s+"&Prime;</td><td><button class='alt' data-u='"+i+"'>Use</button></td></tr>"}).join("");
+document.querySelectorAll("[data-u]").forEach(function(e){e.onclick=function(){pick(all()[+e.dataset.u]);location.hash="#predictor";run(false)}})}
+function drawAdmin(){$("alist").innerHTML=custom.length?custom.map(function(d,i){return'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>'+esc(nm(d))+" · "+d.r+"GB · "+d.h+"Hz · "+d.s+'&Prime;</span><button class="alt" data-x="'+i+'">Remove</button></div>'}).join(""):"None yet.";
+document.querySelectorAll("[data-x]").forEach(function(e){e.onclick=function(){custom.splice(+e.dataset.x,1);sv("hs_custom",custom);fillLists()}})}
+function cmpRun(){var a=find($("c1").value),b=find($("c2").value);if(!a||!b){$("cout").innerHTML='<p class="note">Pick two phones from the suggestions.</p>';return}
+function pv(d){return predict({style:$("style").value,fing:+$("fing").value,ram:d.r,hz:d.h,scr:d.s,seed:0}).vals}
+var x=pv(a),y=pv(b),h="<table><thead><tr><th></th><th>"+esc(nm(a))+"</th><th>"+esc(nm(b))+"</th></tr></thead><tbody><tr><td>Specs</td><td>"+a.r+"GB · "+a.h+"Hz</td><td>"+b.r+"GB · "+b.h+"Hz</td></tr>";
+K.forEach(function(k,i){h+="<tr><td>"+k[1]+"</td><td>"+x[i]+"</td><td>"+y[i]+"</td></tr>"});$("cout").innerHTML=h+"</tbody></table>"}
+function route(){var p=(location.hash||"#home").slice(1);if(!$(p)||$(p).tagName!=="SECTION")p="home";
+document.querySelectorAll("section").forEach(function(s){s.className=s.id===p?"on":""});
+document.querySelectorAll("#nav a").forEach(function(a){a.className=a.getAttribute("href")==="#"+p?"on":""});window.scrollTo(0,0)}
+function init(){
+opts("ram",[2,3,4,6,8,12],6,function(x){return x+"GB"});opts("hz",[60,90,120,144],90,function(x){return x+"Hz"});$("scr").value=6.5;
+fillLists();
+$("hbars").innerHTML=K.map(function(k,i){return'<div class="bar"><span>'+k[1]+'</span><span><i data-w="'+[185,175,165,150,95,130][i]+'"></i></span><b>'+[185,175,165,150,95,130][i]+"</b></div>"}).join("");
+setTimeout(function(){document.querySelectorAll(".bar i").forEach(function(e){e.style.width=(e.dataset.w/200*100)+"%"})},150);
+$("pgrid").innerHTML=PRO.map(function(p){return'<div class="card"><h3>'+p[0]+'</h3><p class="mut">'+p[1]+"</p>"+K.map(function(k,i){return'<div class="row" style="justify-content:space-between"><span class="mut">'+k[1]+"</span><b>"+p[2][i]+"</b></div>"}).join("")+"</div>"}).join("");
+$("q").onchange=function(){pick(find($("q").value))};
+$("brand").onchange=function(){var b=$("brand").value,l=all().filter(function(d){return!b||d.b===b});$("dl").innerHTML=l.map(function(d){return'<option value="'+esc(nm(d))+'">'}).join("")};
+$("gen").onclick=function(){run(false)};$("regen").onclick=function(){run(true)};
+$("hgo").onclick=function(){pick(find($("hq").value));location.hash="#predictor";run(false)};
+$("copy").onclick=function(){var t="Haider Sensi – "+S.name+" ("+S.style+", "+S.fing+"-finger)\n"+K.map(function(k,i){return k[1]+": "+S.vals[i]}).join("\n");
+try{navigator.clipboard.writeText(t).then(function(){toast("Settings copied")},function(){toast("Copy blocked. Select the values manually.")})}catch(e){toast("Copy blocked. Select the values manually.")}};
+$("pdf").onclick=function(){try{window.print()}catch(e){toast("Printing is blocked in this view")}};
+$("fav").onclick=function(){favs=favs.filter(function(f){return f.t!==S.name+" · "+S.style});favs.unshift({t:S.name+" · "+S.style,v:S.vals.slice()});favs=favs.slice(0,12);sv("hs_favs",favs);drawLists();toast("Saved to favourites")};
+$("cmp").onclick=cmpRun;$("ds").oninput=drawDevices;$("db").onchange=drawDevices;
+$("aadd").onclick=function(){var b=$("ab").value.trim(),m=$("am").value.trim();if(!b||!m){toast("Enter a brand and model");return}
+custom.push({b:b,m:m,r:+$("ar").value||6,h:+$("ah").value||60,s:+$("as").value||6.5});sv("hs_custom",custom);$("am").value="";fillLists();toast("Model added")};
+$("cf").onsubmit=function(e){e.preventDefault();var t="From "+$("cn").value+": "+$("cm").value;try{navigator.clipboard.writeText(t).then(function(){toast("Message copied")})}catch(x){toast("Copy blocked")}};
+drawSliders();drawLists();window.addEventListener("hashchange",route);route()}
+init();
+</script>
+</body>
+</html>
